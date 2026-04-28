@@ -1,0 +1,394 @@
+/* ═══════════════════════════════════════════════
+   Auth – Login / Register Modal & User Badge
+   ═══════════════════════════════════════════════ */
+
+/* ── Auth Overlay ───────────────────────────── */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2500;
+    animation: fadeIn 0.2s ease;
+}
+
+.auth-modal {
+    background: var(--bg-primary, #fff);
+    border-radius: 16px;
+    width: min(420px, 92vw);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease;
+}
+
+.auth-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px 0;
+}
+
+.auth-modal-header h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary, #1f2937);
+}
+
+.auth-modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary, #6b7280);
+    padding: 4px;
+    border-radius: 8px;
+    transition: background 0.15s;
+}
+
+.auth-modal-close:hover {
+    background: var(--bg-hover, #f3f4f6);
+}
+
+.auth-modal-body {
+    padding: 20px 24px 24px;
+}
+
+/* ── Tabs ────────────────────────────────────── */
+.auth-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px 8px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary, #6b7280);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+    text-align: center;
+}
+
+.auth-tab:hover {
+    color: var(--text-primary, #1f2937);
+}
+
+.auth-tab.active {
+    color: var(--accent, #6366f1);
+    border-bottom-color: var(--accent, #6366f1);
+}
+
+/* ── Form ────────────────────────────────────── */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.auth-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.auth-field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary, #6b7280);
+}
+
+.auth-field input {
+    padding: 10px 14px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    font-size: 14px;
+    background: var(--bg-primary, #fff);
+    color: var(--text-primary, #1f2937);
+    transition: border-color 0.15s;
+}
+
+.auth-field input:focus {
+    outline: none;
+    border-color: var(--accent, #6366f1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.auth-error {
+    font-size: 13px;
+    color: #ef4444;
+    padding: 6px 10px;
+    background: rgba(239, 68, 68, 0.08);
+    border-radius: 6px;
+}
+
+.auth-submit-btn {
+    margin-top: 4px;
+    width: 100%;
+    padding: 11px;
+    font-size: 15px;
+}
+
+/* ── Divider ─────────────────────────────────── */
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border, #e5e7eb);
+}
+
+.auth-divider span {
+    font-size: 12px;
+    color: var(--text-secondary, #6b7280);
+    white-space: nowrap;
+}
+
+/* ── OAuth Buttons ───────────────────────────── */
+.auth-oauth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.auth-oauth-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    background: var(--bg-primary, #fff);
+    color: var(--text-primary, #1f2937);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.auth-oauth-btn:hover {
+    background: var(--bg-hover, #f3f4f6);
+    border-color: var(--text-secondary, #9ca3af);
+}
+
+.auth-oauth-btn svg {
+    flex-shrink: 0;
+}
+
+/* ── Sidebar Auth Elements ───────────────────── */
+#btn-auth-login {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    background: var(--accent, #6366f1);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    width: 100%;
+    justify-content: center;
+}
+
+#btn-auth-login:hover {
+    opacity: 0.9;
+}
+
+#auth-user-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--bg-secondary, #f3f4f6);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    width: 100%;
+}
+
+#auth-user-badge:hover {
+    background: var(--bg-hover, #e5e7eb);
+}
+
+.auth-user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent, #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.auth-user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.auth-user-avatar span {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-user-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary, #1f2937);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.auth-name-field.hidden {
+    display: none;
+}
+
+
+/* ═══════════════════════════════════════════════
+   Guest Choice Popup
+   ═══════════════════════════════════════════════ */
+.guest-choice-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    animation: fadeIn 0.2s ease;
+}
+
+.guest-choice-modal {
+    background: var(--bg-primary, #fff);
+    border-radius: 16px;
+    width: min(420px, 92vw);
+    padding: 32px 28px 24px;
+    text-align: center;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease;
+}
+
+.guest-choice-icon {
+    margin-bottom: 12px;
+}
+
+.guest-choice-icon .material-icons-round {
+    font-size: 56px;
+    color: var(--accent, #6366f1);
+    opacity: 0.85;
+}
+
+.guest-choice-modal h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary, #1f2937);
+}
+
+.guest-choice-modal p {
+    font-size: 14px;
+    color: var(--text-secondary, #6b7280);
+    line-height: 1.6;
+    margin: 0 0 24px;
+}
+
+.guest-choice-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.guest-choice-signin {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.guest-choice-guest {
+    background: none;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: var(--text-secondary, #6b7280);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.guest-choice-guest:hover {
+    background: var(--bg-hover, #f3f4f6);
+    color: var(--text-primary, #1f2937);
+}
+
+
+/* ═══════════════════════════════════════════════
+   Guest Warning Sliding Toast
+   ═══════════════════════════════════════════════ */
+.guest-warning-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1e293b;
+    color: #f1f5f9;
+    padding: 14px 22px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    z-index: 4000;
+    max-width: min(540px, 92vw);
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.guest-warning-toast.visible {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.guest-warning-toast .material-icons-round {
+    font-size: 24px;
+    color: #fbbf24;
+    flex-shrink: 0;
+}
+
+.guest-warning-toast strong {
+    color: #fbbf24;
+}
+
+[data-theme="dark"] .guest-warning-toast {
+    background: #334155;
+}

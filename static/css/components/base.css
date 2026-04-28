@@ -1,0 +1,69 @@
+/* ═══════════════════════════════════════════════
+   Base – Reset, CSS Variables, Global Styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Reset & Variables ───────────────────────── */
+:root {
+    --bg-primary:    #212121;
+    --bg-secondary:  #171717;
+    --bg-sidebar:    #171717;
+    --bg-input:      #2f2f2f;
+    --bg-hover:      #2f2f2f;
+    --bg-active:     #383838;
+    --bg-message-ai: #2f2f2f;
+    --text-primary:  #ececec;
+    --text-secondary:#a0a0a0;
+    --text-muted:    #6b6b6b;
+    --accent:        #10a37f;
+    --accent-hover:  #0e8c6b;
+    --border:        #383838;
+    --danger:        #ef4444;
+    --radius:        12px;
+    --radius-sm:     8px;
+    --shadow:        0 2px 12px rgba(0,0,0,.3);
+    --transition:    .2s ease;
+    --sidebar-width: 280px;
+    --font:          'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 15px; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    height: 100vh;
+}
+
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Scrollbar ───────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Utility ─────────────────────────────────── */
+.hidden { display: none !important; }
+
+/* ── Streaming cursor ────────────────────────── */
+.streaming-cursor {
+    display: inline;
+    animation: blink 0.7s infinite;
+    color: var(--accent);
+    font-weight: bold;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}

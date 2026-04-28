@@ -1,0 +1,88 @@
+/* ═══════════════════════════════════════════════
+   Message Actions – Edit, Regenerate buttons
+   ═══════════════════════════════════════════════ */
+
+.message-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+.message:hover .message-actions {
+    opacity: 1;
+}
+
+.msg-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .72rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+.msg-action-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-hover);
+    border-color: var(--border);
+}
+.msg-action-btn .material-icons-round { font-size: 14px; }
+
+/* ── Edit mode inline ────────────────────────── */
+.message-edit-area {
+    width: 100%;
+    margin-top: 8px;
+}
+.message-edit-area textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: .9rem;
+    padding: 10px 12px;
+    resize: vertical;
+    min-height: 60px;
+    outline: none;
+    line-height: 1.5;
+}
+.message-edit-area textarea:focus {
+    border-color: var(--accent);
+}
+
+.message-edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    justify-content: flex-end;
+}
+
+.edit-save-btn {
+    padding: 6px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    font-size: .82rem;
+    font-weight: 600;
+    transition: background var(--transition);
+}
+.edit-save-btn:hover { background: var(--accent-hover); }
+
+.edit-cancel-btn {
+    padding: 6px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: .82rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: background var(--transition);
+}
+.edit-cancel-btn:hover { background: var(--bg-hover); }

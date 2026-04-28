@@ -1,0 +1,24 @@
+/* ═══════════════════════════════════════════════
+   AI Study Assistant – Main Stylesheet (Index)
+   Imports all component stylesheets.
+   ═══════════════════════════════════════════════ */
+
+@import url("components/base.css");
+@import url("components/theme.css");
+@import url("components/sidebar.css");
+@import url("components/chat-area.css");
+@import url("components/messages.css");
+@import url("components/message-actions.css");
+@import url("components/video-panel.css");
+@import url("components/input-area.css");
+@import url("components/file-upload.css");
+@import url("components/modals.css");
+@import url("components/model-bar.css");
+@import url("components/flashcards.css");
+@import url("components/summary.css");
+@import url("components/shortcuts.css");
+@import url("components/quiz.css");
+@import url("components/mindmap.css");
+@import url("components/bookmarks.css");
+@import url("components/auth.css");
+@import url("components/responsive.css");

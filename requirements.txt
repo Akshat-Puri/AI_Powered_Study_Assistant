@@ -1,0 +1,30 @@
+# Core Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.18
+jinja2==3.1.5
+
+# AI & LangChain
+langchain>=1.2.12
+langchain-openai>=1.1.11
+langchain-google-genai>=4.2.1
+langchain-anthropic>=1.4.0
+
+# Database
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+
+# Search (DuckDuckGo — also used for YouTube via site:youtube.com)
+ddgs>=9.11.0
+
+# Environment
+python-dotenv==1.0.1
+pydantic==2.10.4
+pydantic-settings==2.7.1
+
+# PDF extraction (optional)
+pymupdf>=1.24.0
+pydantic-settings==2.7.1
+
+# Demo presentation generator
+python-pptx>=1.0.2

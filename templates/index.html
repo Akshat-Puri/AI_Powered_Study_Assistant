@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="/static/css/main.css" />
+    <!-- Marked.js for Markdown rendering -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for code blocks -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- D3.js for Mind Map -->
+    <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+    <!-- Google Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div id="app">
+        <!-- ─── Sidebar: Chat History ─────────────────── -->
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="material-icons-round">school</span>
+                    <h2>Study Assistant</h2>
+                </div>
+                <button id="btn-new-chat" title="New Chat">
+                    <span class="material-icons-round">add</span>
+                    New Chat
+                </button>
+                <button id="btn-summarize" class="btn-summarize-session" title="Summarize this session">
+                    <span class="material-icons-round">summarize</span>
+                    Summarize Session
+                </button>
+                <button id="btn-flashcards" class="btn-summarize-session" title="Review flashcards">
+                    <span class="material-icons-round">style</span>
+                    Flashcards
+                </button>
+                <button id="btn-quiz" class="btn-summarize-session" title="Take a quiz on this session">
+                    <span class="material-icons-round">quiz</span>
+                    Quiz Mode
+                </button>
+                <button id="btn-mindmap" class="btn-summarize-session" title="Generate concept mind map">
+                    <span class="material-icons-round">hub</span>
+                    Mind Map
+                </button>
+            </div>
+            <!-- Sidebar Tabs: History / Bookmarks -->
+            <div class="sidebar-tabs">
+                <button class="sidebar-tab active" id="tab-history">
+                    <span class="material-icons-round">history</span>
+                    History
+                </button>
+                <button class="sidebar-tab" id="tab-bookmarks">
+                    <span class="material-icons-round">bookmark</span>
+                    Bookmarks
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <span class="material-icons-round">search</span>
+                <input type="text" id="search-history" placeholder="Search chats…" />
+            </div>
+            <div id="history-list" class="history-list">
+                <!-- Populated by JS -->
+            </div>
+            <div id="bookmarks-list" class="history-list hidden">
+                <!-- Populated by Bookmarks module -->
+            </div>
+            <div class="sidebar-footer">
+                <span class="material-icons-round">info</span>
+                <span>Powered by LangChain &middot; Multi-LLM</span>
+                <span style="flex:1"></span>
+                <button id="btn-theme-toggle" class="theme-toggle" title="Toggle light/dark theme">
+                    <span class="material-icons-round" id="theme-toggle-icon">light_mode</span>
+                </button>
+            </div>
+            <!-- Auth: Login / User Badge -->
+            <div class="sidebar-footer sidebar-auth">
+                <button id="btn-auth-login" title="Sign in">
+                    <span class="material-icons-round">login</span>
+                    Sign In
+                </button>
+                <div id="auth-user-badge" class="hidden">
+                    <div class="auth-user-avatar"><span>U</span></div>
+                    <span class="auth-user-name">User</span>
+                </div>
+            </div>
+            <div class="sidebar-footer sidebar-credit">
+                <span>Created by: Akshat Puri</span>
+            </div>
+        </aside>
+
+        <!-- ─── Sidebar Toggle (mobile) ──────────────── -->
+        <button id="sidebar-toggle" class="sidebar-toggle" title="Toggle sidebar">
+            <span class="material-icons-round">menu</span>
+        </button>
+
+        <!-- ─── Main Content Area (chat left + video right) ─── -->
+        <main id="chat-area">
+            <!-- Active Model Logo Bar (clickable to switch) -->
+            <div id="model-bar" class="model-bar hidden">
+                <button id="model-bar-btn" class="model-bar-btn" title="Click to switch model">
+                    <img id="model-bar-logo" src="" alt="" class="model-bar-logo" />
+                    <span id="model-bar-name">OpenAI</span>
+                    <span class="material-icons-round" style="font-size:16px;opacity:.6">swap_horiz</span>
+                </button>
+            </div>
+
+            <!-- Welcome Screen (shown when no conversation) -->
+            <div id="welcome-screen" class="welcome-screen">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <span class="material-icons-round">auto_awesome</span>
+                    </div>
+                    <h1>What can I help you with today?</h1>
+                    <p>Ask me about AI, Machine Learning, Python, LangChain, RAG, APIs, and more.</p>
+                    <div class="suggestion-chips">
+                        <button class="chip" data-query="Explain how Retrieval-Augmented Generation (RAG) works">
+                            <span class="material-icons-round">psychology</span>
+                            Explain RAG
+                        </button>
+                        <button class="chip" data-query="What is LangChain and how do I get started?">
+                            <span class="material-icons-round">link</span>
+                            LangChain Intro
+                        </button>
+                        <button class="chip" data-query="How do neural networks learn?">
+                            <span class="material-icons-round">hub</span>
+                            Neural Networks
+                        </button>
+                        <button class="chip" data-query="Best practices for building REST APIs in Python">
+                            <span class="material-icons-round">api</span>
+                            Python APIs
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split layout container (hidden until conversation starts) -->
+            <div id="split-layout" class="split-layout hidden">
+                <!-- ─── LEFT: Chat + Blog links + Recommended Videos ─── -->
+                <div class="split-left">
+                    <div id="messages-container" class="messages-container">
+                        <div id="messages" class="messages">
+                            <!-- Messages inserted dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ─── RIGHT: File Preview Panel (shown when files uploaded) ─── -->
+                <aside id="file-panel" class="video-panel hidden">
+                    <div class="video-panel-header">
+                        <span class="material-icons-round">folder_open</span>
+                        <span>Uploaded Files</span>
+                    </div>
+                    <div id="file-preview-list" class="file-preview-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </aside>
+
+                <!-- ─── RIGHT: Video Player Panel ─── -->
+                <aside id="video-panel" class="video-panel">
+                    <div class="video-panel-header">
+                        <span class="material-icons-round">smart_display</span>
+                        <span>Video Player</span>
+                    </div>
+
+                    <!-- Active video player -->
+                    <div id="active-video" class="active-video">
+                        <div class="video-placeholder" id="video-placeholder">
+                            <span class="material-icons-round">play_circle</span>
+                            <p>Video will appear here</p>
+                        </div>
+                        <div id="video-player-wrapper" class="video-player-wrapper hidden">
+                            <div class="video-player-title" id="active-video-title"></div>
+                            <div class="video-wrapper">
+                                <iframe id="active-yt-player" src="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                            </div>
+                            <div class="video-controls">
+                                <button class="v-btn" onclick="ytCommand('active','seekBack')" title="Back 10s">
+                                    <span class="material-icons-round">replay_10</span>
+                                </button>
+                                <button class="v-btn" onclick="ytCommand('active','toggle')" title="Play / Pause">
+                                    <span class="material-icons-round" id="play-icon-active">play_arrow</span>
+                                </button>
+                                <button class="v-btn" onclick="ytCommand('active','seekFwd')" title="Forward 10s">
+                                    <span class="material-icons-round">forward_10</span>
+                                </button>
+                                <input type="range" class="volume-slider" min="0" max="100" value="80" oninput="ytCommand('active','volume',this.value)" title="Volume" />
+                                <span class="spacer"></span>
+                                <button class="v-btn" onclick="ytCommand('active','fullscreen')" title="Fullscreen in chat window">
+                                    <span class="material-icons-round" id="fullscreen-icon">fullscreen</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommended videos list -->
+                    <div id="recommended-videos" class="recommended-videos">
+                        <div class="rec-header">
+                            <span class="material-icons-round">playlist_play</span>
+                            <span>Recommended Videos</span>
+                        </div>
+                        <div id="rec-video-list" class="rec-video-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Input Area (always centered) -->
+            <div class="input-area">
+                <!-- File preview strip (shown when files are staged) -->
+                <div id="staged-files" class="staged-files hidden">
+                    <div class="staged-files-inner" id="staged-files-inner">
+                        <!-- Thumbnails inserted by JS -->
+                    </div>
+                    <button id="clear-staged-files" class="staged-clear-btn" title="Remove all files">
+                        <span class="material-icons-round">close</span>
+                    </button>
+                </div>
+                <div class="input-wrapper">
+                    <button id="btn-upload" class="icon-btn" title="Upload files">
+                        <span class="material-icons-round">attach_file</span>
+                    </button>
+                    <button id="btn-voice" class="icon-btn" title="Voice input">
+                        <span class="material-icons-round">mic</span>
+                    </button>
+                    <textarea
+                        id="user-input"
+                        placeholder="Ask anything…"
+                        rows="1"
+                        autofocus
+                    ></textarea>
+                    <button id="btn-send" class="send-btn" title="Send message" disabled>
+                        <span class="material-icons-round">arrow_upward</span>
+                    </button>
+                </div>
+                <p class="input-hint">Press Enter to send · Shift+Enter for new line · <span class="material-icons-round" style="font-size:14px;vertical-align:middle">attach_file</span> Upload files · <span class="material-icons-round" style="font-size:14px;vertical-align:middle">mic</span> Voice · Press <kbd>?</kbd> for shortcuts</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Context Menu (for managing chats) -->
+    <div id="context-menu" class="context-menu hidden">
+        <button id="ctx-bookmark-chat" class="ctx-item">
+            <span class="material-icons-round">bookmark_add</span>
+            Bookmark Chat
+        </button>
+        <button id="ctx-delete" class="ctx-item">
+            <span class="material-icons-round">delete</span>
+            Delete Chat
+        </button>
+    </div>
+
+    <!-- ─── Model Selection Modal ─────────────────── -->
+    <div id="model-modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Choose an LLM</h3>
+                <button class="modal-close" id="model-modal-close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Select the language model you'd like to use for this chat session.</p>
+                <div class="model-options">
+                    <button class="model-option" data-provider="openai">
+                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg" alt="OpenAI" class="model-icon" />
+                        <div class="model-info">
+                            <span class="model-name">OpenAI</span>
+                            <span class="model-detail">GPT-4o Mini</span>
+                        </div>
+                    </button>
+                    <button class="model-option" data-provider="gemini">
+                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/googlegemini.svg" alt="Gemini" class="model-icon" />
+                        <div class="model-info">
+                            <span class="model-name">Gemini</span>
+                            <span class="model-detail">Gemini 2.5 Flash</span>
+                        </div>
+                    </button>
+                    <button class="model-option" data-provider="claude">
+                        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/anthropic.svg" alt="Claude" class="model-icon" />
+                        <div class="model-info">
+                            <span class="model-name">Claude</span>
+                            <span class="model-detail">Claude Sonnet 4</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── API Key Input Modal ───────────────────── -->
+    <div id="apikey-modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="apikey-modal-title">Enter API Key</h3>
+                <button class="modal-close" id="apikey-modal-close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" id="apikey-modal-desc">Paste your API key below. It is only used for this session and is never stored on the server.</p>
+                <div class="apikey-input-group">
+                    <input type="password" id="apikey-input" placeholder="sk-…" autocomplete="off" spellcheck="false" />
+                    <button id="apikey-toggle-vis" class="icon-btn" title="Show / Hide">
+                        <span class="material-icons-round">visibility</span>
+                    </button>
+                </div>
+                <div id="apikey-error" class="apikey-error hidden">Please enter a valid API key.</div>
+                <button id="apikey-submit" class="primary-btn">Start Chatting</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── File Upload Popup ─────────────────── -->
+    <div id="upload-popup-overlay" class="modal-overlay hidden">
+        <div class="modal upload-modal">
+            <div class="modal-header">
+                <h3>Upload Files</h3>
+                <button class="modal-close" id="upload-popup-close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="upload-dropzone" class="upload-dropzone">
+                    <span class="material-icons-round">cloud_upload</span>
+                    <p>Drag &amp; drop files here</p>
+                    <span class="upload-or">or</span>
+                    <button id="upload-browse-btn" class="primary-btn upload-browse-btn">Browse Files</button>
+                    <input type="file" id="upload-file-input" multiple accept="*/*" hidden />
+                    <p class="upload-formats">Images, PDFs, text files, code, spreadsheets &amp; more</p>
+                </div>
+                <div id="upload-file-list" class="upload-file-list"></div>
+                <button id="upload-confirm-btn" class="primary-btn hidden" style="margin-top:12px">Attach Files</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Modular JS (load order matters) ──── -->
+    <script src="/static/js/modules/config.js"></script>
+    <script src="/static/js/modules/state.js"></script>
+    <script src="/static/js/modules/dom.js"></script>
+    <script src="/static/js/modules/utils.js"></script>
+    <script src="/static/js/modules/theme.js"></script>
+    <script src="/static/js/modules/model-selection.js"></script>
+    <script src="/static/js/modules/file-upload.js"></script>
+    <script src="/static/js/modules/video-player.js"></script>
+    <script src="/static/js/modules/sessions.js"></script>
+    <script src="/static/js/modules/flashcards.js"></script>
+    <script src="/static/js/modules/summary.js"></script>
+    <script src="/static/js/modules/message-actions.js"></script>
+    <script src="/static/js/modules/streaming.js"></script>
+    <script src="/static/js/modules/messaging.js"></script>
+    <script src="/static/js/modules/voice-input.js"></script>
+    <script src="/static/js/modules/shortcuts.js"></script>
+    <script src="/static/js/modules/quiz.js"></script>
+    <script src="/static/js/modules/mindmap.js"></script>
+    <script src="/static/js/modules/bookmarks.js"></script>
+    <script src="/static/js/modules/auth.js"></script>
+    <script src="/static/js/app-main.js"></script>
+</body>
+</html>

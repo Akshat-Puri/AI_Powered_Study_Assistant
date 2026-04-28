@@ -1,0 +1,135 @@
+/* ═══════════════════════════════════════════════
+   Modals – Overlay, Model Selection, API Key
+   ═══════════════════════════════════════════════ */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 600;
+    animation: fadeOverlay .2s ease;
+}
+@keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 440px;
+    max-width: 94vw;
+    box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    animation: slideUp .25s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 12px;
+}
+.modal-header h3 { font-size: 1.1rem; font-weight: 600; }
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: background var(--transition);
+}
+.modal-close:hover { background: var(--bg-hover); }
+
+.modal-body { padding: 0 20px 20px; }
+
+.modal-desc {
+    font-size: .85rem;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    font-size: .95rem;
+    font-weight: 600;
+    transition: background var(--transition);
+}
+.primary-btn:hover { background: var(--accent-hover); }
+
+/* ── Model Option Cards ──────────────────────── */
+.model-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.model-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), background var(--transition), transform .15s ease;
+    width: 100%;
+    text-align: left;
+}
+.model-option:hover {
+    border-color: var(--accent);
+    background: var(--bg-hover);
+    transform: translateY(-1px);
+}
+
+.model-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    padding: 6px;
+    background: rgba(255,255,255,.08);
+    filter: invert(1);
+    flex-shrink: 0;
+}
+
+.model-info { display: flex; flex-direction: column; gap: 2px; }
+.model-name { font-size: .95rem; font-weight: 600; }
+.model-detail { font-size: .78rem; color: var(--text-muted); }
+
+/* ── API-Key Input ───────────────────────────── */
+.apikey-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    transition: border-color var(--transition);
+}
+.apikey-input-group:focus-within { border-color: var(--accent); }
+
+.apikey-input-group input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: .9rem;
+    outline: none;
+}
+.apikey-input-group input::placeholder { color: var(--text-muted); }
+
+.apikey-error {
+    font-size: .8rem;
+    color: var(--danger);
+    margin-bottom: 10px;
+}

@@ -1,0 +1,31 @@
+/* ═══════════════════════════════════════════════
+   Model Bar – Active Model Indicator (top of chat)
+   ═══════════════════════════════════════════════ */
+
+.model-bar {
+    display: flex;
+    justify-content: center;
+    padding: 8px 24px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.model-bar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    font-size: .85rem;
+    font-weight: 500;
+    transition: border-color var(--transition), background var(--transition);
+}
+.model-bar-btn:hover { border-color: var(--accent); background: var(--bg-hover); }
+
+.model-bar-logo {
+    width: 20px;
+    height: 20px;
+    filter: invert(1);
+}

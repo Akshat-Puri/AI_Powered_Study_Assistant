@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════
+   Mind Map – D3.js Force Graph Overlay
+   ═══════════════════════════════════════════════ */
+
+.mindmap-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    animation: fadeIn 0.2s ease;
+}
+
+.mindmap-panel {
+    background: var(--bg-primary, #fff);
+    border-radius: 16px;
+    width: min(900px, 95vw);
+    height: min(700px, 88vh);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease;
+    overflow: hidden;
+}
+
+.mindmap-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    flex-shrink: 0;
+}
+
+.mindmap-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.mindmap-panel-title .material-icons-round {
+    font-size: 28px;
+    color: var(--accent, #6366f1);
+}
+
+.mindmap-panel-title h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary, #1f2937);
+}
+
+.mindmap-topic {
+    font-size: 13px;
+    color: var(--text-secondary, #6b7280);
+}
+
+.mindmap-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mindmap-zoom-btn {
+    background: none;
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: 8px;
+    padding: 6px;
+    cursor: pointer;
+    color: var(--text-secondary, #6b7280);
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+}
+
+.mindmap-zoom-btn:hover {
+    background: var(--bg-hover, #f3f4f6);
+    color: var(--text-primary, #1f2937);
+}
+
+.mindmap-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary, #6b7280);
+    padding: 6px;
+    border-radius: 8px;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.mindmap-close-btn:hover {
+    background: var(--bg-hover, #f3f4f6);
+}
+
+.mindmap-canvas {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background:
+        radial-gradient(circle at 1px 1px, var(--border, #e5e7eb) 1px, transparent 0);
+    background-size: 20px 20px;
+}
+
+.mindmap-canvas svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ── D3 Graph Elements ────────────────────── */
+.mindmap-link {
+    stroke: var(--text-secondary, #9ca3af);
+    stroke-opacity: 0.5;
+    stroke-width: 1.5px;
+}
+
+.mindmap-link-label {
+    font-size: 10px;
+    fill: var(--text-secondary, #9ca3af);
+    text-anchor: middle;
+    pointer-events: none;
+}
+
+.mindmap-node {
+    cursor: grab;
+}
+
+.mindmap-node:active {
+    cursor: grabbing;
+}
+
+.mindmap-node circle {
+    transition: r 0.2s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+}
+
+.mindmap-node:hover circle {
+    r: 18;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+
+.mindmap-node.central circle {
+    filter: drop-shadow(0 3px 6px rgba(99, 102, 241, 0.4));
+}
+
+.mindmap-node.central:hover circle {
+    r: 26;
+}
+
+.mindmap-node-label {
+    font-size: 11px;
+    font-weight: 500;
+    fill: var(--text-primary, #374151);
+    pointer-events: none;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Dark theme label override */
+[data-theme="dark"] .mindmap-node-label {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+[data-theme="dark"] .mindmap-canvas {
+    background:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 0);
+    background-size: 20px 20px;
+}

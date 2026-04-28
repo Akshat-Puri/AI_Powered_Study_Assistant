@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════
+   Keyboard Shortcuts – Cheat Sheet Panel
+   ═══════════════════════════════════════════════ */
+
+.shortcuts-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 700;
+    animation: fadeOverlay .2s ease;
+}
+
+.shortcuts-panel {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 440px;
+    max-width: 94vw;
+    box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    animation: slideUp .25s ease;
+}
+
+.shortcuts-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid var(--border);
+}
+.shortcuts-panel-header h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.shortcuts-panel-header .material-icons-round {
+    color: var(--accent);
+}
+
+.shortcuts-panel-body {
+    padding: 16px 20px 20px;
+}
+
+.shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.shortcut-row:last-child { border-bottom: none; }
+
+.shortcut-label {
+    font-size: .85rem;
+    color: var(--text-primary);
+}
+
+.shortcut-keys {
+    display: flex;
+    gap: 4px;
+}
+
+kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 26px;
+    padding: 0 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: .75rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-secondary);
+    box-shadow: 0 1px 0 var(--border);
+}

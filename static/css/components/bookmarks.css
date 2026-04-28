@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════
+   Bookmarks – Sidebar Tab & Bookmark Buttons
+   ═══════════════════════════════════════════════ */
+
+/* ── Sidebar Tabs ───────────────────────────── */
+.sidebar-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    margin: 0 12px;
+    gap: 0;
+}
+
+.sidebar-tab {
+    flex: 1;
+    padding: 10px 8px;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-secondary, #6b7280);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.sidebar-tab:hover {
+    color: var(--text-primary, #1f2937);
+}
+
+.sidebar-tab.active {
+    color: var(--accent, #6366f1);
+    border-bottom-color: var(--accent, #6366f1);
+}
+
+.sidebar-tab .material-icons-round {
+    font-size: 18px;
+}
+
+/* ── Bookmarks List ─────────────────────────── */
+#bookmarks-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 12px;
+}
+
+.bookmarks-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    color: var(--text-secondary, #6b7280);
+    text-align: center;
+}
+
+.bookmarks-empty .material-icons-round {
+    font-size: 48px;
+    opacity: 0.3;
+    margin-bottom: 12px;
+}
+
+.bookmarks-empty p {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.bookmarks-empty span {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+.bookmark-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-bottom: 4px;
+}
+
+.bookmark-item:hover {
+    background: var(--bg-hover, #f3f4f6);
+}
+
+.bookmark-item-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.bookmark-item-preview {
+    font-size: 13px;
+    color: var(--text-primary, #1f2937);
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.bookmark-item-meta {
+    font-size: 11px;
+    color: var(--text-secondary, #6b7280);
+    margin-top: 4px;
+}
+
+.bookmark-item-delete {
+    background: none;
+    border: none;
+    color: var(--text-secondary, #6b7280);
+    cursor: pointer;
+    padding: 2px;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.15s, color 0.15s;
+    flex-shrink: 0;
+}
+
+.bookmark-item:hover .bookmark-item-delete {
+    opacity: 1;
+}
+
+.bookmark-item-delete:hover {
+    color: #ef4444;
+}
+
+.bookmark-item-delete .material-icons-round {
+    font-size: 18px;
+}
+
+/* ── Bookmark Button on Messages ────────────── */
+.btn-bookmark-msg {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-secondary, #9ca3af);
+    padding: 4px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.15s, transform 0.15s;
+}
+
+.btn-bookmark-msg:hover {
+    color: var(--accent, #6366f1);
+    transform: scale(1.15);
+}
+
+.btn-bookmark-msg.bookmarked {
+    color: #eab308;
+}
+
+.btn-bookmark-msg.bookmarked:hover {
+    color: #ca8a04;
+}
+
+.btn-bookmark-msg .material-icons-round {
+    font-size: 20px;
+}

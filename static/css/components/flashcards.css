@@ -1,0 +1,191 @@
+/* ═══════════════════════════════════════════════
+   Flashcards – Review Panel & Card Styles
+   ═══════════════════════════════════════════════ */
+
+/* ── Generate Button (appended after messages) ── */
+.btn-generate-flashcards {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 6px 14px;
+    background: rgba(16, 163, 127, .12);
+    border: 1px solid rgba(16, 163, 127, .3);
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+}
+.btn-generate-flashcards:hover {
+    background: rgba(16, 163, 127, .2);
+    border-color: var(--accent);
+}
+.btn-generate-flashcards .material-icons-round { font-size: 16px; }
+
+/* ── Flashcard Review Panel (modal overlay) ──── */
+.flashcard-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 700;
+    animation: fadeOverlay .2s ease;
+}
+
+.flashcard-panel {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: 520px;
+    max-width: 94vw;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 40px rgba(0,0,0,.5);
+    animation: slideUp .25s ease;
+}
+
+.flashcard-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 12px;
+    border-bottom: 1px solid var(--border);
+}
+.flashcard-panel-header h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.flashcard-panel-header .material-icons-round {
+    color: var(--accent);
+}
+
+.flashcard-panel-body {
+    padding: 20px;
+}
+
+/* ── Individual Card ─────────────────────────── */
+.flashcard {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: border-color var(--transition), transform .15s ease;
+    position: relative;
+}
+.flashcard:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+.flashcard-question {
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.flashcard-question .material-icons-round {
+    font-size: 18px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.flashcard-answer {
+    font-size: .85rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: none;  /* Revealed on click */
+}
+.flashcard.revealed .flashcard-answer {
+    display: block;
+}
+
+.flashcard-hint {
+    font-size: .72rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    text-align: center;
+}
+.flashcard.revealed .flashcard-hint { display: none; }
+
+/* ── Leitner Box Badge ───────────────────────── */
+.flashcard-box {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    font-size: .7rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16, 163, 127, .15);
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ── Review Buttons ──────────────────────────── */
+.flashcard-review-btns {
+    display: none;
+    gap: 8px;
+    margin-top: 10px;
+}
+.flashcard.revealed .flashcard-review-btns { display: flex; }
+
+.flashcard-review-btns button {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    font-size: .8rem;
+    font-weight: 600;
+    transition: background var(--transition);
+}
+
+.btn-correct {
+    background: rgba(34, 197, 94, .15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, .3);
+}
+.btn-correct:hover {
+    background: rgba(34, 197, 94, .25);
+}
+
+.btn-incorrect {
+    background: rgba(239, 68, 68, .15);
+    color: #ef4444;
+    border: 1px solid rgba(239, 68, 68, .3);
+}
+.btn-incorrect:hover {
+    background: rgba(239, 68, 68, .25);
+}
+
+/* ── Flashcard Counter ───────────────────────── */
+.flashcard-counter {
+    text-align: center;
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+/* ── Empty State ─────────────────────────────── */
+.flashcard-empty {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: .9rem;
+}
+.flashcard-empty .material-icons-round {
+    font-size: 40px;
+    margin-bottom: 8px;
+    opacity: .5;
+}
